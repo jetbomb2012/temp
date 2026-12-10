@@ -115,6 +115,17 @@
       transform:translateY(-1px);
     }
 
+    .muse-invite {
+      width:min(270px,100%);
+      cursor:pointer;
+      font-family:inherit;
+    }
+
+    .muse-invite:focus-visible {
+      outline:3px solid #ffe2a0;
+      outline-offset:3px;
+    }
+
     .crest {
       width:56px;
       height:56px;
@@ -589,6 +600,7 @@
       <div class="decree-placement">
         <a class="decree-link" href="https://jetbomb2012.github.io/command/" target="_blank" rel="noopener">📜 古堡詔令</a>
         <a class="decree-link" href="https://meetroom.28825252.xyz/" target="_blank" rel="noopener">🏯 古堡聚義廳</a>
+        <button class="decree-link muse-invite" type="button" id="museInviteCode" aria-label="複製 Muse 邀請碼 HV0U9B" title="點擊複製邀請碼">🎟 Muse 邀請碼：HV0U9B（點擊複製）</button>
       </div>
 
       <section class="fleet-section">
@@ -861,6 +873,34 @@
     }
   });
 })();
+  const museInviteButton = document.getElementById('museInviteCode');
+  if (museInviteButton) {
+    museInviteButton.addEventListener('click', async function () {
+      const code = 'HV0U9B';
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(code);
+        } else {
+          const input = document.createElement('textarea');
+          input.value = code;
+          input.setAttribute('readonly', '');
+          input.style.position = 'fixed';
+          input.style.opacity = '0';
+          document.body.appendChild(input);
+          input.select();
+          const copied = document.execCommand('copy');
+          input.remove();
+          if (!copied) throw new Error('Clipboard unavailable');
+        }
+        museInviteButton.textContent = '✓ 已複製 Muse 邀請碼：HV0U9B';
+        window.setTimeout(() => {
+          museInviteButton.textContent = '🎟 Muse 邀請碼：HV0U9B（點擊複製）';
+        }, 1800);
+      } catch (error) {
+        museInviteButton.textContent = '請手動複製：HV0U9B';
+      }
+    });
+  }
 </script>
 </body>
 </html>
